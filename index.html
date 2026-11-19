@@ -1,0 +1,366 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Lakshya Editing</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: sticky bar, centered hero, snap carousel for recent edits, 3-up grid for long videos, accordion FAQ, teal call block, plum footer. Colour bands alternate deep plum, bright violet, plum, violet, teal. */
+:root {
+  --plum: #542177;
+  --violet: #8E1EA2;
+  --teal: #98E8DE;
+  --ink: #FFFFFF;
+  --ink-soft: #EBD9F3;
+  --night: #2D0F42;
+  --line: rgba(255,255,255,.22);
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Manrope", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--plum);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+  overflow-x: hidden;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--plum); z-index: 30; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.05; letter-spacing: -0.02em; }
+p { margin: 0; }
+
+.wrap { width: 100%; max-width: 1180px; margin-inline: auto; }
+.band { margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
+
+/* Nav */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(84, 33, 119, .82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-block: 14px; }
+.logo { font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; letter-spacing: .04em; }
+.nav-links { display: flex; align-items: center; gap: clamp(14px, 3vw, 34px); }
+.nav-links a:not(.btn) { font-weight: 600; opacity: .92; }
+.nav-links a:not(.btn):hover { color: var(--teal); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; background: var(--teal); color: var(--night); font-weight: 700; padding: 11px 24px; border-radius: 999px; border: 0; font-family: inherit; font-size: 1rem; cursor: pointer; transition: transform .15s ease, background .15s ease; }
+.btn:hover { background: #fff; transform: translateY(-2px); }
+
+/* Hero */
+.hero { padding-block: clamp(64px, 11vw, 140px) clamp(64px, 10vw, 120px); text-align: center; }
+.hero h1 { font-weight: 800; font-size: clamp(2.4rem, 7.2vw, 5.6rem); max-width: 15ch; margin-inline: auto; }
+.hero p { max-width: 52ch; margin: 28px auto 36px; font-size: clamp(1rem, 2vw, 1.2rem); color: var(--ink-soft); }
+.hero .btn { padding: 15px 34px; font-size: 1.05rem; }
+
+/* Sections */
+.section { padding-block: clamp(56px, 8vw, 100px); }
+.violet { background: rgba(142, 30, 162, .74); }
+.plum { background: transparent; }
+.section-head { max-width: 62ch; margin-bottom: 40px; }
+.section-head h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); font-weight: 800; }
+.section-head p { margin-top: 16px; color: var(--ink-soft); }
+
+/* Video cards (link out to YouTube; embeds are blocked here) */
+.vcard { position: relative; display: block; aspect-ratio: 16 / 9; max-width: 100%; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); isolation: isolate; transition: transform .2s ease, border-color .2s ease; }
+.vcard:hover { transform: translateY(-4px); border-color: var(--teal); }
+.vcard::before { content: ""; position: absolute; inset: 0; z-index: -2; background: linear-gradient(135deg, var(--g1), var(--g2)); }
+.vcard::after { content: ""; position: absolute; width: 70%; aspect-ratio: 1; right: -18%; bottom: -45%; border-radius: 50%; background: var(--g3); opacity: .55; z-index: -1; }
+.vcard .play { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: var(--teal); display: grid; place-items: center; transition: transform .2s ease; }
+.vcard:hover .play { transform: scale(1.1); }
+.vcard .play svg { width: 24px; height: 24px; margin-left: 3px; fill: var(--night); }
+.vcard .tag { position: absolute; left: 16px; bottom: 14px; font-weight: 700; font-size: .9rem; background: rgba(45,15,66,.72); padding: 5px 12px; border-radius: 999px; }
+.t1 { --g1: #542177; --g2: #8E1EA2; --g3: #98E8DE; }
+.t2 { --g1: #8E1EA2; --g2: #2D0F42; --g3: #98E8DE; }
+.t3 { --g1: #2D0F42; --g2: #542177; --g3: #8E1EA2; }
+.t4 { --g1: #542177; --g2: #3a1656; --g3: #98E8DE; }
+
+/* YouTube thumbnail */
+.vcard .thumbnail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  z-index: 0;
+}
+.vcard .play, .vcard .tag {
+  z-index: 1;
+}
+
+.violet .t1 { --g1: #6d1a85; --g2: #2D0F42; --g3: #98E8DE; }
+.violet .t2 { --g1: #542177; --g2: #8E1EA2; --g3: #98E8DE; }
+.violet .t3 { --g1: #2D0F42; --g2: #6d1a85; --g3: #98E8DE; }
+.violet .t4 { --g1: #542177; --g2: #2D0F42; --g3: #98E8DE; }
+
+/* Carousel */
+.carousel-bar { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 40px; }
+.carousel-bar .section-head { margin-bottom: 0; }
+.arrows { display: flex; gap: 10px; }
+.arrow { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; display: grid; place-items: center; transition: background .15s ease, color .15s ease; }
+.arrow:hover { background: var(--teal); color: var(--night); border-color: var(--teal); }
+.arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
+.track::-webkit-scrollbar { display: none; }
+.track .vcard { flex: 0 0 min(560px, 86%); scroll-snap-align: start; }
+
+/* Grid */
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+
+/* FAQ */
+.faq-wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 6vw, 80px); align-items: start; }
+.faq-wrap .section-head { margin-bottom: 0; position: sticky; top: calc(96px + env(safe-area-inset-top, 0px)); }
+.faq { border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.25; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary .plus { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--ink); position: relative; transition: background .2s ease, transform .25s ease; }
+.faq summary .plus::before, .faq summary .plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; margin: -1px 0 0 -7px; background: var(--ink); transition: background .2s ease; }
+.faq summary .plus::after { transform: rotate(90deg); }
+.faq details[open] .plus { background: var(--teal); border-color: var(--teal); transform: rotate(45deg); }
+.faq details[open] .plus::before, .faq details[open] .plus::after { background: var(--night); }
+.faq .answer { padding: 0 54px 24px 0; color: var(--ink-soft); max-width: 60ch; }
+
+/* Call block */
+.call { background: var(--teal); color: var(--night); text-align: center; padding-block: clamp(64px, 9vw, 110px); }
+.call h2 { font-size: clamp(2rem, 5.4vw, 4rem); font-weight: 800; max-width: 16ch; margin-inline: auto; }
+.call .btn { margin-top: 32px; background: var(--night); color: #fff; padding: 15px 34px; font-size: 1.05rem; }
+.call .btn:hover { background: var(--violet); }
+
+/* Footer */
+.foot { padding-block: 56px 36px; }
+.foot-top { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); gap: 36px; }
+.foot .logo { display: block; margin-bottom: 12px; }
+.foot p { color: var(--ink-soft); max-width: 34ch; }
+.foot h3 { font-size: 1.05rem; margin-bottom: 14px; letter-spacing: 0; }
+.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.foot li a { color: var(--ink-soft); }
+.foot li a:hover { color: var(--teal); }
+.foot-bottom { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: .9rem; color: var(--ink-soft); }
+
+/* Funky background */
+.bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--plum); }
+.blob { position: absolute; border-radius: 50%; filter: blur(70px); will-change: transform; }
+.b1 { width: 48vmax; height: 48vmax; left: -14vmax; top: -12vmax; background: var(--violet); opacity: .9; animation: drift1 24s ease-in-out infinite alternate; }
+.b2 { width: 36vmax; height: 36vmax; right: -12vmax; top: 24vh; background: var(--teal); opacity: .36; animation: drift2 28s ease-in-out infinite alternate; }
+.b3 { width: 44vmax; height: 44vmax; left: 18vw; bottom: -26vmax; background: var(--violet); opacity: .75; animation: drift3 30s ease-in-out infinite alternate; }
+.b4 { width: 22vmax; height: 22vmax; left: 8vw; top: 52vh; background: var(--teal); opacity: .22; animation: drift2 20s ease-in-out infinite alternate-reverse; }
+@keyframes drift1 { to { transform: translate(18vmax, 14vmax) scale(1.15); } }
+@keyframes drift2 { to { transform: translate(-16vmax, 12vmax) scale(.85); } }
+@keyframes drift3 { to { transform: translate(-14vmax, -10vmax) scale(1.2); } }
+.dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.2) 1.5px, transparent 1.7px); background-size: 30px 30px; }
+.grain { position: absolute; inset: 0; opacity: .16; mix-blend-mode: overlay; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.shape { position: absolute; color: var(--teal); opacity: .75; }
+.shape svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.floor { position: absolute; left: -60%; right: -60%; bottom: -4vh; height: 52vh; transform-origin: 50% 100%; transform: perspective(420px) rotateX(64deg); background-image: linear-gradient(rgba(152,232,222,.6) 2px, transparent 2px), linear-gradient(90deg, rgba(152,232,222,.6) 2px, transparent 2px); background-size: 64px 64px; -webkit-mask-image: linear-gradient(to top, #000 8%, transparent 88%); mask-image: linear-gradient(to top, #000 8%, transparent 88%); animation: floorMove 2.4s linear infinite; }
+@keyframes floorMove { to { background-position: 0 64px; } }
+.scan { position: absolute; inset: 0; background: repeating-linear-gradient(to bottom, rgba(20,5,35,.2) 0 1px, transparent 1px 4px); opacity: .55; }
+.stars { position: absolute; left: 0; top: 0; width: 4px; height: 4px; background: #fff; animation: twinkle 2.4s steps(2) infinite alternate; box-shadow: 8vw 12vh 0 #fff, 22vw 6vh 0 #98E8DE, 35vw 18vh 0 #fff, 47vw 8vh 0 #fff, 58vw 22vh 0 #98E8DE, 71vw 10vh 0 #fff, 83vw 26vh 0 #fff, 92vw 7vh 0 #98E8DE, 14vw 34vh 0 #98E8DE, 29vw 41vh 0 #fff, 64vw 38vh 0 #fff, 89vw 46vh 0 #98E8DE, 4vw 58vh 0 #fff, 51vw 56vh 0 #98E8DE; }
+.stars.alt { animation-delay: -1.2s; transform: translate(3vw, 5vh); opacity: .7; }
+@keyframes twinkle { to { opacity: .25; } }
+.s1 { width: 150px; height: 100px; left: 4%; top: 24%; animation: bob 8s ease-in-out infinite alternate; }
+.s2 { width: 78px; height: 56px; right: 8%; top: 14%; color: #fff; opacity: .6; animation: bob 6s ease-in-out infinite alternate; }
+.s3 { width: 74px; height: 74px; right: 6%; bottom: 32%; animation: bob 9s ease-in-out infinite alternate-reverse; }
+.s4 { width: 110px; height: 70px; left: 12%; bottom: 26%; color: #fff; opacity: .55; animation: bob 7s ease-in-out infinite alternate-reverse; }
+.s5 { width: 70px; height: 70px; right: 26%; top: 58%; opacity: .6; animation: spin 30s linear infinite; }
+.s6 { width: 64px; height: 64px; left: 34%; top: 10%; color: #fff; opacity: .45; animation: bob 10s ease-in-out infinite alternate; }
+@media (max-width: 560px) { .s5, .s6, .s4 { display: none; } .s1 { width: 100px; height: 68px; } }
+/* game icons */
+/* floor, scanlines, stars above */
+/* end game icons */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes bob { to { transform: translateY(-26px) rotate(14deg); } }
+@media (prefers-reduced-motion: reduce) { .blob, .shape, .floor, .stars { animation: none !important; } }
+
+@media (max-width: 860px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .faq-wrap { grid-template-columns: minmax(0, 1fr); }
+  .faq-wrap .section-head { position: static; margin-bottom: 8px; }
+  .foot-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .foot-top > :first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .nav .logo { font-size: 1.05rem; }
+  .faq .answer { padding-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+
+<div class="bg" aria-hidden="true">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="blob b4"></div>
+  <div class="dots"></div>
+  <div class="stars"></div>
+  <div class="stars alt"></div>
+  <div class="floor"></div>
+  <div class="shape s1"><svg viewBox="0 0 120 80"><path d="M30 14h60c12 0 20 8 24 24l6 24c2 9-3 14-10 14-6 0-10-3-14-9l-6-9H40l-6 9c-4 6-8 9-14 9-7 0-12-5-10-14l6-24C10 22 18 14 30 14z"/><path d="M34 28v16M26 36h16"/><circle cx="84" cy="30" r="3.5"/><circle cx="94" cy="38" r="3.5"/><circle cx="84" cy="46" r="3.5"/><circle cx="74" cy="38" r="3.5"/></svg></div>
+  <div class="shape s2"><svg viewBox="0 0 100 70"><path d="M20 15h20v10h20v-10h20v20h-10v10h-10v10h-20v-10h-10v-10h-10z"/></svg></div>
+  <div class="shape s3"><svg viewBox="0 0 100 100"><path d="M58 6L22 56h26l-8 38 38-54H52z"/></svg></div>
+  <div class="shape s4"><svg viewBox="0 0 100 64"><text x="50" y="52" text-anchor="middle" font-size="60" font-weight="800" fill="currentColor" stroke="none" font-family="Bricolage Grotesque, sans-serif">GG</text></svg></div>
+  <div class="shape s5"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="20"/><path d="M50 8v24M50 68v24M8 50h24M68 50h24"/></svg></div>
+  <div class="shape s6"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38"/><rect x="40" y="30" width="20" height="40" rx="4"/></svg></div>
+  <div class="scan"></div>
+  <div class="grain"></div>
+</div>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">LAKSHYA EDITING</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn" href="https://www.instagram.com/lakshya.4d" target="_blank" rel="noopener">Hire me</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="band plum hero">
+    <div class="wrap">
+      <h1>Turning Your Streams Into Engaging YouTube Highlights.</h1>
+      <p>Every great video starts with a strong idea. Lakshya Editing helps creators develop, structure, and edit content that holds attention and grows loyal audiences.</p>
+      <a class="btn" href="https://www.instagram.com/lakshya.4d" target="_blank" rel="noopener">Hire me</a>
+    </div>
+  </section>
+
+  <section class="band violet section" id="work">
+    <div class="wrap">
+      <div class="carousel-bar">
+        <div class="section-head">
+          <h2>My Recent Edits</h2>
+          <p>We shape raw footage into stories with pace, polish and a clear point of view. Open any edit to watch it on YouTube.</p>
+        </div>
+        <div class="arrows">
+          <button class="arrow" id="prev" type="button" aria-label="Previous edit"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="arrow" id="next" type="button" aria-label="Next edit"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="track" id="track">
+        <a class="vcard t1" href="https://youtu.be/dn2pDWlfbbQ" target="_blank" rel="noopener" aria-label="Watch recent edit 1 on YouTube"><img src="https://img.youtube.com/vi/dn2pDWlfbbQ/hqdefault.jpg" alt="Recent edit 1 thumbnail" class="thumbnail"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span class="tag">Recent edit 1</span></a>
+        <a class="vcard t2" href="https://youtu.be/c88T0MS6aGk" target="_blank" rel="noopener" aria-label="Watch recent edit 2 on YouTube"><img src="https://img.youtube.com/vi/c88T0MS6aGk/hqdefault.jpg" alt="Recent edit 2 thumbnail" class="thumbnail"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span class="tag">Recent edit 2</span></a>
+        <a class="vcard t3" href="https://youtu.be/hPRrR2jkVUA" target="_blank" rel="noopener" aria-label="Watch recent edit 3 on YouTube"><img src="https://img.youtube.com/vi/hPRrR2jkVUA/hqdefault.jpg" alt="Recent edit 3 thumbnail" class="thumbnail"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span class="tag">Recent edit 3</span></a>
+        <a class="vcard t4" href="https://youtu.be/f-ri3I0lU-s" target="_blank" rel="noopener" aria-label="Watch recent edit 4 on YouTube"><img src="https://img.youtube.com/vi/f-ri3I0lU-s/hqdefault.jpg" alt="Recent edit 4 thumbnail" class="thumbnail"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span class="tag">Recent edit 4</span></a>
+    </div>
+  </section>
+
+  <section class="band plum section" id="long">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Long Videos</h2>
+        <p>Podcasts, vlogs and deep dives, cut so viewers stay past the first minute and keep watching to the end.</p>
+      </div>
+      <div class="grid">
+        <a class="vcard t1" href="https://youtu.be/dn2pDWlfbbQ" target="_blank" rel="noopener" aria-label="Watch long video 1 on YouTube"><img src="https://img.youtube.com/vi/dn2pDWlfbbQ/hqdefault.jpg" alt="Long video 1 thumbnail" class="thumbnail"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span class="tag">Long video 1</span></a>
+        <a class="vcard t2" href="https://youtu.be/c88T0MS6aGk" target="_blank" rel="noopener" aria-label="Watch long video 2 on YouTube"><img src="https://img.youtube.com/vi/c88T0MS6aGk/hqdefault.jpg" alt="Long video 2 thumbnail" class="thumbnail"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span class="tag">Long video 2</span></a>
+        <a class="vcard t3" href="https://youtu.be/hPRrR2jkVUA" target="_blank" rel="noopener" aria-label="Watch long video 3 on YouTube"><img src="https://img.youtube.com/vi/hPRrR2jkVUA/hqdefault.jpg" alt="Long video 3 thumbnail" class="thumbnail"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span class="tag">Long video 3</span></a>
+        <a class="vcard t4" href="https://youtu.be/f-ri3I0lU-s" target="_blank" rel="noopener" aria-label="Watch long video 4 on YouTube"><img src="https://img.youtube.com/vi/f-ri3I0lU-s/hqdefault.jpg" alt="Long video 4 thumbnail" class="thumbnail"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span class="tag">Long video 4</span></a>
+        <a class="vcard t2" href="https://youtu.be/KMzb6sNjV_c" target="_blank" rel="noopener" aria-label="Watch long video 5 on YouTube"><img src="https://img.youtube.com/vi/KMzb6sNjV_c/hqdefault.jpg" alt="Long video 5 thumbnail" class="thumbnail"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span class="tag">Long video 5</span></a>
+        <a class="vcard t1" href="https://youtu.be/UqRUmACBajU" target="_blank" rel="noopener" aria-label="Watch long video 6 on YouTube"><img src="https://img.youtube.com/vi/UqRUmACBajU/hqdefault.jpg" alt="Long video 6 thumbnail" class="thumbnail"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span class="tag">Long video 6</span></a>
+    </div>
+  </section>
+
+  <section class="band violet section" id="faq">
+    <div class="wrap faq-wrap">
+      <div class="section-head">
+        <h2>Frequently Asked Questions</h2>
+        <p>Short answers on how we work. Anything else, send a message on Instagram.</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>I have a great video idea, but I'm not sure how to get started. Can you help?<span class="plus" aria-hidden="true"></span></summary>
+          <p class="answer">Yes. Share the idea and any footage you have. We help shape it into a clear structure, then edit it into a finished video.</p>
+        </details>
+        <details>
+          <summary>How can editing make my video more engaging?<span class="plus" aria-hidden="true"></span></summary>
+          <p class="answer">Tight pacing, strong hooks, clean sound and well-timed cuts keep viewers watching. Every edit is built around holding attention from the first second.</p>
+        </details>
+        <details>
+          <summary>Do you offer any special effects or motion graphics?<span class="plus" aria-hidden="true"></span></summary>
+          <p class="answer">Yes. We add motion graphics, text animation, sound design and visual effects when they help the story.</p>
+        </details>
+        <details>
+          <summary>What if I need edits for different platforms (YouTube vs. Instagram)?<span class="plus" aria-hidden="true"></span></summary>
+          <p class="answer">We format each video for where it will be watched: horizontal for YouTube, vertical for Instagram, with pacing that suits each platform.</p>
+        </details>
+        <details>
+          <summary>How can I make my video rank higher in search results?<span class="plus" aria-hidden="true"></span></summary>
+          <p class="answer">Strong retention helps most. We edit for watch time and can advise on titles, thumbnails and opening hooks that bring in clicks.</p>
+        </details>
+        <details>
+          <summary>How much creative control do I have over the editing process?<span class="plus" aria-hidden="true"></span></summary>
+          <p class="answer">As much as you want. You approve the direction, review drafts and ask for changes until the video feels right.</p>
+        </details>
+        <details>
+          <summary>Ready to get started? How can I contact you?<span class="plus" aria-hidden="true"></span></summary>
+          <p class="answer">Message us on Instagram at @lakshya.4d or book a free Discovery call below.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band call">
+    <div class="wrap">
+      <h2>Get started with a free Discovery call.</h2>
+      <a class="btn" href="https://www.instagram.com/lakshya.4d" target="_blank" rel="noopener">Book a Call</a>
+    </div>
+  </section>
+</main>
+
+<footer class="band plum foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <span class="logo">LAKSHYA EDITING</span>
+        <p>Bringing stories to life with cinematic precision and creative flair.</p>
+      </div>
+      <div>
+        <h3>Let's connect!</h3>
+        <ul>
+          <li><a href="https://www.instagram.com/lakshya.4d" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://x.com/Lakshya4d" target="_blank" rel="noopener">X</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Section</h3>
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#long">Long Videos</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Lakshya Editing. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var track = document.getElementById('track');
+  function step() {
+    var card = track.querySelector('.vcard');
+    return card ? card.getBoundingClientRect().width + 20 : 300;
+  }
+  document.getElementById('next').addEventListener('click', function () {
+    var atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    track.scrollTo({ left: atEnd ? 0 : track.scrollLeft + step(), behavior: 'smooth' });
+  });
+  document.getElementById('prev').addEventListener('click', function () {
+    var atStart = track.scrollLeft <= 4;
+    track.scrollTo({ left: atStart ? track.scrollWidth : track.scrollLeft - step(), behavior: 'smooth' });
+  });
+})();
+</script>
+
+</body></html>
